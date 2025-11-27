@@ -1,6 +1,7 @@
 package com.example.workbench.client;
 
 import java.util.Arrays;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -17,8 +18,9 @@ import com.sforce.soap.partner.Field;
 import com.sforce.soap.partner.PartnerConnection;
 import com.sforce.soap.partner.QueryResult;
 import com.sforce.soap.partner.sobject.SObject;
-import com.sforce.ws.ConnectorConfig;
 import com.sforce.ws.ConnectionException;
+import com.sforce.ws.ConnectorConfig;
+import com.sforce.ws.bind.XmlObject;
 
 @Component
 @Profile("prod")
@@ -80,11 +82,17 @@ public class RealSalesforceClient implements SalesforceClient {
     return new QueryResponse(result.isDone(), locator, rows);
   }
 
+  /* */
   private Map<String, Object> toRecordMap(SObject sObject) {
-    // WSC stores field values in an internal map accessible via getFields()
-    @SuppressWarnings("unchecked")
-    Map<String, Object> fields = (Map<String, Object>) sObject.getFields();
-    return fields;
+    // Iterate over XML children to reconstruct a flat field map.
+    Map<String, Object> map = new java.util.HashMap<>();
+    Iterator<XmlObject> children = sObject.getChildren();
+    while (children.hasNext()) {
+      XmlObject child = children.next();
+      String name = child.getName().getLocalPart();
+      map.put(name, child.getValue());
+    }
+    return map;
   }
 
   private PartnerConnection getConnection() throws ConnectionException {
