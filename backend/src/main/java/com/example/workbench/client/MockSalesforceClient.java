@@ -6,9 +6,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.context.annotation.Profile;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
+import org.springframework.context.annotation.Profile;
 
 import com.example.workbench.model.DescribeResponse;
 import com.example.workbench.model.QueryResponse;
