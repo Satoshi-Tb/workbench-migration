@@ -18,7 +18,7 @@ public class SchemaController {
   private SchemaService schemaService;
 
   @GetMapping("/{objectName}")
-  public ResponseEntity<DescribeResponse> describe(@PathVariable String objectName) {
+  public ResponseEntity<DescribeResponse> describe(@PathVariable(name = "objectName", required = true) String objectName) {
     DescribeResponse describe = schemaService.describe(objectName);
     return ResponseEntity.ok(describe);
   }
