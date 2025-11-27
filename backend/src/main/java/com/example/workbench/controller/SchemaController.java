@@ -1,5 +1,6 @@
 package com.example.workbench.controller;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -13,11 +14,8 @@ import com.example.workbench.service.SchemaService;
 @RequestMapping("/api/schema")
 public class SchemaController {
 
-  private final SchemaService schemaService;
-
-  public SchemaController(SchemaService schemaService) {
-    this.schemaService = schemaService;
-  }
+  @Autowired
+  private SchemaService schemaService;
 
   @GetMapping("/{objectName}")
   public ResponseEntity<DescribeResponse> describe(@PathVariable String objectName) {
