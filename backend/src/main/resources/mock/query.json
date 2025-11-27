@@ -1,0 +1,10 @@
+{
+  "select id, name from account": [
+    {
+      "done": true,
+      "records": [
+        { "Id": "001xx000003DGb0AAG", "Name": "Acme" }
+      ]
+    }
+  ]
+}

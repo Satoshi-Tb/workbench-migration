@@ -1,0 +1,22 @@
+# Maven build output
+/target/
+
+# Eclipse / m2e metadata
+.classpath
+.project
+.settings/
+
+# IntelliJ IDEA (in case)
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# Logs and temp
+*.log
+hs_err_pid*
+
+# OS metadata
+.DS_Store
+Thumbs.db

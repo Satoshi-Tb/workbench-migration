@@ -1,0 +1,8 @@
+{
+  "account": {
+    "fields": [
+      { "name": "Id", "label": "Account ID", "type": "id", "nillable": false },
+      { "name": "Name", "label": "Account Name", "type": "string", "nillable": false }
+    ]
+  }
+}
